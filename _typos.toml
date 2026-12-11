@@ -1,5 +1,5 @@
 [files]
-extend-exclude = ["*.bin"]
+extend-exclude = ["*.bin", "/tools/ci/unleash_resolution"]
 
 [default]
 extend-ignore-identifiers-re = ["_VOR$", "_VOR_", "^vor_"]

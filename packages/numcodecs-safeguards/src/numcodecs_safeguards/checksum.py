@@ -37,7 +37,7 @@ def checksum(data: np.ndarray[S, np.dtype[T]]) -> bytes:
     )
 
     # sum up using unsigned 32bit integer wrapping arithmetic
-    acc32: np.uint32 = np.sum(u16sle.astype(np.uint32))
+    acc32: np.uint32 = np.sum(u16sle.astype(np.uint32), dtype=np.uint32)
 
     # fold into unsigned 16bit integer: add the carrier
     while (acc32 >> 16) > 0:

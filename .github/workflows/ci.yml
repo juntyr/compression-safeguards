@@ -128,6 +128,7 @@ jobs:
           sparse-checkout: |
             pyproject.toml
             tests/
+            tools/ci/unleash_resolution
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -139,6 +140,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the test dependencies
         run: |
@@ -178,6 +184,7 @@ jobs:
             packages/numcodecs-safeguards/pyproject.toml
             packages/xarray-safeguards/pyproject.toml
             pyproject.toml
+            tools/ci/unleash_resolution
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -189,6 +196,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the typecheck dependencies
         run: |
@@ -239,6 +251,7 @@ jobs:
           sparse-checkout: |
             fuzz/
             pyproject.toml
+            tools/ci/unleash_resolution
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -250,6 +263,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the fuzzing dependencies
         run: |
@@ -361,6 +379,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the doctest dependencies
         run: |

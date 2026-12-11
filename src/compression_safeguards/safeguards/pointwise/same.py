@@ -516,19 +516,29 @@ class EquivalentValueSafeguard(PointwiseSafeguard):
         ok: np.ndarray[S, np.dtype[np.bool]]
         if self._exclusive:
             # value if and only if where value
-            ok = np.where(
-                np.isnan(value),
-                np.isnan(data) == np.isnan(approximation),
-                (data == value) == (approximation == value),
-            )
+            ok = (data == value) == (approximation == value)
         else:
             # value must stay value, everything else can be arbitrary
-            ok = np.where(
-                np.isnan(value),
-                ~np.isnan(data) | np.isnan(approximation),
-                (data != value) | (approximation == value),
-            )
+            ok = (data != value) | (approximation == value)
         ok = _ensure_array(ok)
+        if np.issubdtype(data.dtype, np.floating):
+            if self._exclusive:
+                # for NaN value, approximation is NaN if and only if data is NaN
+                np.equal(
+                    np.isnan(data),
+                    np.isnan(approximation),
+                    out=ok,
+                    where=np.isnan(value),
+                )
+            else:
+                # for NaN value, NaN data must stay NaN in approximation,
+                # everything else can be arbitrary
+                np.logical_or(
+                    ~np.isnan(data),
+                    np.isnan(approximation),
+                    out=ok,
+                    where=np.isnan(value),
+                )
         if where is not True:
             ok[~where] = True
 
