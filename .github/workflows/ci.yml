@@ -140,6 +140,11 @@ jobs:
           name: dist
           path: dist
 
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
+
       - name: Install the test dependencies
         run: |
           uv sync --no-install-workspace \
@@ -189,6 +194,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the typecheck dependencies
         run: |
@@ -250,6 +260,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the fuzzing dependencies
         run: |
@@ -320,6 +335,11 @@ jobs:
           name: dist
           path: dist
 
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
+
       - name: Install the docs dependencies
         run: |
           uv sync --no-install-workspace \
@@ -361,6 +381,11 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Unleash dependency version resolution
+        run: |
+          sed -nf tools/ci/unleash_resolution pyproject.toml > pyproject.toml.tmp
+          mv pyproject.toml.tmp pyproject.toml
 
       - name: Install the doctest dependencies
         run: |

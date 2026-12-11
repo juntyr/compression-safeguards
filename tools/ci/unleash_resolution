@@ -1,0 +1,4 @@
+/try-examples =/{
+:a
+N;/fuzz = \[/!ba
+N;s/.*\n/fuzz = \[\n/;};p
