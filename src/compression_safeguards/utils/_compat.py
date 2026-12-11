@@ -24,6 +24,7 @@ __all__ = [
     "_ones",
     "_zeros",
     "_logical_and",
+    "_logical_or",
     "_bitwise_and",
     "_isfinite",
     "_sliding_window_view",
@@ -477,6 +478,14 @@ def _logical_and(
     b: Literal[True] | np.ndarray[S, np.dtype[np.bool]],
 ) -> np.ndarray[S, np.dtype[np.bool]]:
     return np.logical_and(a, b)  # type: ignore
+
+
+# wrapper around np.logical_or with better type hints
+def _logical_or(
+    a: np.ndarray[S, np.dtype[np.bool]],
+    b: Literal[True] | np.ndarray[S, np.dtype[np.bool]],
+) -> np.ndarray[S, np.dtype[np.bool]]:
+    return np.logical_or(a, b)  # type: ignore
 
 
 # wrapper around np.bitwise_and with better type hints

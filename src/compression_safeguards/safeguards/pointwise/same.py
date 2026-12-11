@@ -15,6 +15,8 @@ from ...utils._compat import (
     _is_negative_zero,
     _is_positive_zero,
     _logical_and,
+    _logical_or,
+    _where,
 )
 from ...utils.bindings import Bindings, Parameter
 from ...utils.cast import as_bits, from_total_order, lossless_cast, to_total_order
@@ -523,10 +525,10 @@ class EquivalentValueSafeguard(PointwiseSafeguard):
             )
         else:
             # value must stay value, everything else can be arbitrary
-            ok = np.where(
+            ok = _where(
                 np.isnan(value),
                 ~np.isnan(data) | np.isnan(approximation),
-                (data != value) | (approximation == value),
+                _logical_or(data != value, approximation == value),
             )
         ok = _ensure_array(ok)
         if where is not True:
