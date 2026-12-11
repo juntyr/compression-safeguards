@@ -107,7 +107,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14"]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         resolution: ["highest", "lowest-direct"]
         markers: ["not slow and not veryslow", "slow", "veryslow"]
         exclude:
@@ -119,6 +119,8 @@ jobs:
           - python: "3.13"
             markers: "veryslow"
           - python: "3.14"
+            markers: "veryslow"
+          - python: "3.15"
             markers: "veryslow"
             resolution: "lowest-direct"
     steps:
@@ -174,7 +176,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14"]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         resolution: ["highest", "lowest-direct"]
     steps:
       - name: Checkout the Repository
@@ -235,7 +237,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14"]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         resolution: ["highest", "lowest-direct"]
         exclude:
           - python: "3.12"
@@ -243,6 +245,8 @@ jobs:
           - python: "3.13"
             resolution: "lowest-direct"
           - python: "3.14"
+            resolution: "lowest-direct"
+          - python: "3.15"
             resolution: "lowest-direct"
     steps:
       - name: Checkout the Repository
@@ -363,7 +367,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12", "3.13", "3.14"]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         resolution: ["highest", "lowest-direct"]
     steps:
       - name: Checkout the Repository
